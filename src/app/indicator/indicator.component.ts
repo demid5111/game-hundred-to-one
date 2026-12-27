@@ -1,5 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
+const indicatorClassNameMap = new Map<number, string>([
+    [1, 'indicator-green circle'],
+    [2, 'indicator-yellow circle'],
+    [3, 'indicator-red circle']
+]);
+
 @Component({
     selector: 'app-indicator',
     styleUrls: ['indicator.component.css'],
@@ -24,9 +30,3 @@ export class IndicatorComponent {
       this.failedAnswerCb.emit(id);
     }
 }
-
-const indicatorClassNameMap = new Map<number, string>([
-    [1, 'indicator-green circle'],
-    [2, 'indicator-yellow circle'],
-    [3, 'indicator-red circle']
-]);

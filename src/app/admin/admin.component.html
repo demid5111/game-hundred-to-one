@@ -31,7 +31,7 @@
           <thead>
             <td style="border: 1px solid #333;">Ответ</td><td style="border: 1px solid #333;">Счёт</td>
           </thead>
-          <tr *ngFor="let a of game.firstQuestion.answers">
+          <tr *ngFor="let a of game.doubleQuestion.answers">
               <td>{{a.text}}</td><td>{{a.score}}</td>
             </tr>
         </table>
@@ -43,7 +43,7 @@
           <thead>
             <td style="border: 1px solid #333;">Ответ</td><td style="border: 1px solid #333;">Счёт</td>
           </thead>
-          <tr *ngFor="let a of game.firstQuestion.answers">
+          <tr *ngFor="let a of game.inversedQuestion.answers">
               <td>{{a.text}}</td><td>{{a.score}}</td>
             </tr>
         </table>

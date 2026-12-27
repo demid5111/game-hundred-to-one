@@ -52,6 +52,7 @@
     <app-answer-card *ngFor="let answer of getCurrentQuestion().answers; let i = index"
                      class="single-choice single-choice-i"
                      [num]="i+1"
+                     [id]="i"
                      [answer]="getCurrentAnswer(i)"
                      (answeredCb)="onSelected(i)"></app-answer-card>
   </div>

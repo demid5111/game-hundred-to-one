@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { GamesService} from '../games.service';
-import { TouchSequence } from 'selenium-webdriver';
 
 @Component({
   selector: 'app-admin',
@@ -40,45 +39,45 @@ export class AdminComponent implements OnInit {
     );
   }
 
-  private removeFromFirstQuestion(a: any) {
+  public removeFromFirstQuestion(a: any) {
     this.newgame.firstQuestion.answers = this.newgame.firstQuestion.answers.filter(obj =>  obj !== a);
   }
 
-  private removeFromDoubleQuestion(a: any) {
+  public removeFromDoubleQuestion(a: any) {
     this.newgame.doubleQuestion.answers = this.newgame.doubleQuestion.answers.filter(obj =>  obj !== a);
   }
 
-  private removeFromInversedQuestion(a: any) {
+  public removeFromInversedQuestion(a: any) {
     this.newgame.inversedQuestion.answers = this.newgame.inversedQuestion.answers.filter(obj =>  obj !== a);
   }
 
-  private addFirstAnswer() {
+  public addFirstAnswer() {
     this.newgame.firstQuestion.answers.push({ text: this.firstAnswer.text, score: this.firstAnswer.score });
   }
 
-  private addDoubleAnswer() {
+  public addDoubleAnswer() {
     this.newgame.doubleQuestion.answers.push({ text: this.doubleAnswer.text, score: this.doubleAnswer.score });
   }
 
-  private addInversedAnswer() {
+  public addInversedAnswer() {
     this.newgame.inversedQuestion.answers.push({ text: this.inversedAnswer.text, score: this.inversedAnswer.score });
   }
 
-  private updateGame(id: number) {
+  public updateGame(id: number) {
 
   }
 
-  private deleteGame(game: any) {
-    this.gamesService.deleteGame(game.id).subscribe(res => {
-      this.gamesService.getGames().subscribe(res => { this.games = res; });
+  public deleteGame(game: any) {
+    this.gamesService.deleteGame(game.id).subscribe(() => {
+      this.gamesService.getGames().subscribe(games => { this.games = games; });
     });
   }
-  
-  private createGame() {
-    this.gamesService.saveGame(this.newgame).subscribe(res => {
+
+  public createGame() {
+    this.gamesService.saveGame(this.newgame).subscribe(() => {
       this.gamesService.getGames().subscribe(
-        res => {
-          this.games = res;
+        games => {
+          this.games = games;
         }
       );
     });
